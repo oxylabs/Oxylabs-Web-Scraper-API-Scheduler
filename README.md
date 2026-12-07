@@ -10,6 +10,33 @@
   <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 </p>
 
+> **Before you start:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. This tool is kept for customers who already use it. If you are new to Oxylabs, start with [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=Oxylabs-Web-Scraper-API-Scheduler&groupid=877) and the [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=Oxylabs-Web-Scraper-API-Scheduler&groupid=877) instead.
+
+- [What does the Scheduler do?](#what-does-the-scheduler-do)
+- [Requirements](#requirements)
+- [Setting up Python Environment](#setting-up-python-environment)
+- [Installing Requirements](#installing-requirements)
+- [Setting up Scraper API](#setting-up-scraper-api)
+- [Stopping scheduler](#stopping-scheduler)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What does the Scheduler do?
+
+This is a command-line tool for running [Web Scraper API](https://developers.oxylabs.io/products/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=Oxylabs-Web-Scraper-API-Scheduler&groupid=877) jobs on a repeating schedule.
+You give it a list of URLs and a payload describing the request; it registers the jobs, collects the
+results, and writes them where you tell it to — a local directory, or cloud storage such as AWS S3,
+Google Cloud Storage or Alibaba Cloud OSS.
+
+Scheduling is optional. Run it once to process a batch of URLs, or set a daily, weekly or monthly
+cadence with an end date, and stop it early by schedule id when you no longer need it.
+
+No code is required: a setup wizard asks where results should go and how often to run, and the
+payload itself can be generated in the Web Scraper API Playground.
+
 ## Requirements
 
 * Python 3.9+
@@ -19,11 +46,11 @@
 1. Open a terminal or command prompt;
 2. Clone this repository:
    ```
-   git clone git@gitlab-ssh.int.oxyplatform.io:oxybrain/scraper-api-setup.git
+   git clone https://github.com/oxylabs/Oxylabs-Web-Scraper-API-Scheduler.git
    ```
 3. Navigate to your project directory:
    ```
-   cd scraper-api-setup/
+   cd Oxylabs-Web-Scraper-API-Scheduler/
    ```
 4. Create a virtual environment using Python 3.9:
    ```
@@ -126,3 +153,67 @@ When saving your scraping results in cloud storage, you can also define dynamic 
 *Image of wizard for reference*
 
 ![img_5.png](images/img_5.png)
+
+## Practical use cases
+
+| Use case | How the Scheduler fits |
+| --- | --- |
+| Daily price or availability checks | Schedule the same URL list and compare each run's output |
+| Ranking and visibility tracking | Weekly or monthly runs of a fixed set of search queries |
+| Keeping a dataset current | Results land straight in S3, Google Cloud Storage or another S3-compatible bucket |
+| One-off bulk collection | Answer `n` to the scheduling question and the batch runs once |
+| Organizing output automatically | File name templating puts `{{source}}`, `{{query}}` and `{{job_id}}` in the path |
+| Running without writing code | The wizard handles credentials, destination and cadence |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Results where you already work:** local disk or S3-compatible cloud storage, with templated file names.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/scraper-api/web/pricing?utm_source=github&utm_medium=referral&utm_content=Oxylabs-Web-Scraper-API-Scheduler&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### What do I need to run it?
+
+Python 3.9 or newer, an Oxylabs Web Scraper API username and password, a list of URLs, and a payload.
+The payload can be generated in the Web Scraper API Playground and saved to
+`runtime_files/payload.json`.
+
+### Where can results be stored?
+
+Locally in a directory that already exists, or in cloud storage — AWS S3, Google Cloud Storage,
+Alibaba Cloud OSS and other S3-compatible destinations. Bucket permissions are covered in the
+[cloud storage documentation](https://developers.oxylabs.io/products/web-scraper-api/features/result-processing-and-storage/cloud-storage?utm_source=github&utm_medium=referral&utm_content=Oxylabs-Web-Scraper-API-Scheduler&groupid=877).
+
+### How do I stop a schedule?
+
+Run `stop.py`, enter your credentials, and pick the schedule id you want to deactivate. Save the
+schedule id the wizard prints when you create a schedule — you need it later.
+
+### What cadences are available?
+
+Daily, weekly or monthly, each with an end date you set when creating the schedule. The end time must
+be given as `2032-12-21 12:34:45`.
+
+### Can I control the file names in cloud storage?
+
+Yes. File name templating lets you place `{{source}}`, `{{query}}`, `{{job_id}}` and `{{extension}}`
+directly in the cloud path — see
+[result processing and storage](https://developers.oxylabs.io/products/web-scraper-api/features/result-processing-and-storage?utm_source=github&utm_medium=referral&utm_content=Oxylabs-Web-Scraper-API-Scheduler&groupid=877).
+
+## Learn more
+
+- [Web Scraper API documentation](https://developers.oxylabs.io/products/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=Oxylabs-Web-Scraper-API-Scheduler&groupid=877)
+- [Result processing and storage](https://developers.oxylabs.io/products/web-scraper-api/features/result-processing-and-storage?utm_source=github&utm_medium=referral&utm_content=Oxylabs-Web-Scraper-API-Scheduler&groupid=877)
+- [Web Scraper API pricing](https://oxylabs.io/products/scraper-api/web/pricing?utm_source=github&utm_medium=referral&utm_content=Oxylabs-Web-Scraper-API-Scheduler&groupid=877)
+
+Related repositories: [Python SDK](https://github.com/oxylabs/oxylabs-sdk-python), [Go SDK](https://github.com/oxylabs/oxylabs-sdk-go), [Quick Start Guide](https://github.com/oxylabs/quick-start-guide)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=Oxylabs-Web-Scraper-API-Scheduler&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
