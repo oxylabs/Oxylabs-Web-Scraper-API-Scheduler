@@ -171,7 +171,7 @@ When saving your scraping results in cloud storage, you can also define dynamic 
 - **Results where you already work:** local disk or S3-compatible cloud storage, with templated file names.
 - **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
 - **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
-- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/scraper-api/web/pricing?utm_source=github&utm_medium=referral&utm_content=Oxylabs-Web-Scraper-API-Scheduler&groupid=877).
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=Oxylabs-Web-Scraper-API-Scheduler&groupid=877).
 - **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
 
 To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
@@ -210,7 +210,7 @@ directly in the cloud path — see
 
 - [Web Scraper API documentation](https://developers.oxylabs.io/products/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=Oxylabs-Web-Scraper-API-Scheduler&groupid=877)
 - [Result processing and storage](https://developers.oxylabs.io/products/web-scraper-api/features/result-processing-and-storage?utm_source=github&utm_medium=referral&utm_content=Oxylabs-Web-Scraper-API-Scheduler&groupid=877)
-- [Web Scraper API pricing](https://oxylabs.io/products/scraper-api/web/pricing?utm_source=github&utm_medium=referral&utm_content=Oxylabs-Web-Scraper-API-Scheduler&groupid=877)
+- [Web Scraper API pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=Oxylabs-Web-Scraper-API-Scheduler&groupid=877)
 
 Related repositories: [Python SDK](https://github.com/oxylabs/oxylabs-sdk-python), [Go SDK](https://github.com/oxylabs/oxylabs-sdk-go), [Quick Start Guide](https://github.com/oxylabs/quick-start-guide)
 
